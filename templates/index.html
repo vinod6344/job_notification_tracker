@@ -1,0 +1,93 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Job Notification Tracker</title>
+  <link rel="stylesheet" href="{{ url_for('static', filename='styles.css') }}" />
+</head>
+
+<body>
+  <header class="app-header">
+    <div class="container header-content">
+      <div>
+        <h1>Job Notification Tracker</h1>
+        <p class="subtitle">Discover fresh, active job openings from multiple sources.</p>
+      </div>
+      <div class="last-updated" id="last-updated"></div>
+    </div>
+  </header>
+
+  <main class="container">
+    <section class="controls">
+      <div class="search-group">
+        <label for="search-input">Search</label>
+        <input id="search-input" type="text" placeholder="Search by role, company, or location..." />
+      </div>
+
+      <div class="filters">
+        <div class="filter">
+          <label for="location-filter">Location</label>
+          <select id="location-filter">
+            <option value="All">All locations</option>
+            <option value="Remote">Remote</option>
+            <option value="India">India</option>
+            <option value="United States">United States</option>
+            <option value="Europe">Europe</option>
+            <option value="Worldwide">Worldwide</option>
+          </select>
+        </div>
+        <div class="filter">
+          <label for="experience-filter">Experience</label>
+          <select id="experience-filter">
+            <option value="All">All levels</option>
+            <option value="Internship">Internship</option>
+            <option value="Junior">Junior</option>
+            <option value="Mid">Mid</option>
+            <option value="Senior">Senior</option>
+          </select>
+        </div>
+        <div class="filter">
+          <label for="jobtype-filter">Job type</label>
+          <select id="jobtype-filter">
+            <option value="All">All types</option>
+            <option value="full">Full-time</option>
+            <option value="part">Part-time</option>
+            <option value="contract">Contract</option>
+            <option value="freelance">Freelance</option>
+            <option value="intern">Internship</option>
+          </select>
+        </div>
+      </div>
+    </section>
+
+    <section>
+      <div id="jobs-grid" class="jobs-grid"></div>
+      <div id="jobs-empty" class="empty-state hidden">
+        <p>No jobs found for the selected criteria.</p>
+      </div>
+      <div id="jobs-loading" class="loading-state hidden">
+        <div class="spinner"></div>
+        <p>Loading jobs...</p>
+      </div>
+    </section>
+
+    <section class="pagination-section">
+      <button id="prev-page" class="btn secondary" disabled>Previous</button>
+      <span id="page-info" class="page-info">Page 1 of 1</span>
+      <button id="next-page" class="btn secondary" disabled>Next</button>
+    </section>
+  </main>
+
+  <footer class="app-footer">
+    <div class="container">
+      <p>Jobs aggregated from public APIs (e.g. Remotive). Actual listings may change at source.</p>
+    </div>
+  </footer>
+
+  <script src="{{ url_for('static', filename='app.js') }}"></script>
+</body>
+
+</html>
+
